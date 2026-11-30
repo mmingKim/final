@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Hero Flight</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <section class="screen intro-screen" id="introScreen">
+    <div class="room-stage">
+      <img class="room-image" src="assets/room-hd.png" alt="A colorful room with a retro computer">
+      <div class="center-tv-media" id="centerTvMedia" aria-label="Video screen">
+        <video id="centerTvVideo" src="assets/center-tv.mp4" preload="metadata" playsinline loop></video>
+      </div>
+      <button class="center-tv-switch" id="centerTvSwitch" type="button" aria-label="Play or pause the center television" aria-pressed="false"></button>
+      <span class="doll-sway doll-monitor" aria-hidden="true"></span>
+      <span class="doll-sway doll-shelf" aria-hidden="true"></span>
+      <button class="tv-hotspot" id="tvButton" aria-label="Turn on the television and start">
+        <span>START<br>GAME</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="screen select-screen hidden" id="selectScreen">
+    <div class="select-panel">
+      <div class="hero-grid" id="heroGrid">
+        <button class="hero-card selected" data-hero="0" aria-label="Choose Minji">
+          <canvas width="96" height="96"></canvas>
+        </button>
+        <button class="hero-card" data-hero="1" aria-label="Choose Hanni">
+          <canvas width="96" height="96"></canvas>
+        </button>
+        <button class="hero-card" data-hero="2" aria-label="Choose Danielle">
+          <canvas width="96" height="96"></canvas>
+        </button>
+        <button class="hero-card" data-hero="3" aria-label="Choose Haerin">
+          <canvas width="96" height="96"></canvas>
+        </button>
+        <button class="hero-card" data-hero="4" aria-label="Choose Hyein">
+          <canvas width="96" height="96"></canvas>
+        </button>
+      </div>
+      <button class="play-button" id="playButton">PLAY</button>
+    </div>
+  </section>
+
+  <section class="screen game-screen hidden" id="gameScreen">
+    <div class="game-stage" id="gameStage">
+      <canvas id="gameCanvas" width="1280" height="720" aria-label="Flying game"></canvas>
+
+      <div class="hud">
+        <div class="hud-box life-box">
+          <span class="hud-title">LIFE</span>
+          <span class="hearts" id="hearts">♥♥♥</span>
+        </div>
+        <div class="hud-box item-box">
+          <span class="item-icon">★</span>
+          <span><span class="hud-title">ITEM</span><b id="itemCount">×1</b></span>
+        </div>
+        <div class="hud-box cookie-box">
+          <span class="hud-title">COOKIE</span>
+          <b><span id="cookieCount">0</span> × 🍪</b>
+        </div>
+        <div class="score-box">
+          <span class="hud-title">SCORE</span>
+          <b id="score">000000</b>
+        </div>
+      </div>
+
+      <button class="mobile-item" id="itemButton" aria-label="Use item">★</button>
+
+      <div class="result-panel hidden" id="resultPanel">
+        <p class="eyebrow" id="resultEyebrow">GAME OVER</p>
+        <h2 id="resultTitle">TRY AGAIN!</h2>
+        <p id="resultScore">SCORE 000000</p>
+        <button id="restartButton">RESTART</button>
+        <button class="small-button" id="changeHeroButton">CHANGE HERO</button>
+        <button class="small-button" id="homeButton">HOME</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
