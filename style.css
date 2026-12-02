@@ -14,6 +14,7 @@ html,
 body {
   width: 100%;
   height: 100%;
+  min-height: 100%;
   margin: 0;
   overflow: hidden;
   background: #0d1834;
@@ -29,6 +30,9 @@ button {
 .screen {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
 }
 
 .hidden {
@@ -42,19 +46,22 @@ button {
 
 .room-stage {
   position: absolute;
-  left: 0;
+  left: 50%;
   top: 50%;
-  width: max(100vw, 177.68vh);
-  height: max(100vh, 56.28vw);
-  transform: translateY(-50%);
+  width: min(100vw, 177.777vh);
+  width: min(100vw, 177.777dvh);
+  height: min(100vh, 56.25vw);
+  height: min(100dvh, 56.25vw);
+  transform: translate(-50%, -50%);
   transform-origin: center;
   animation: roomBreath 7s ease-in-out infinite;
 }
 
 .room-image {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: contain;
   transition: transform 900ms cubic-bezier(.7, 0, .25, 1), filter 900ms, opacity 900ms;
 }
 
@@ -207,8 +214,8 @@ button {
 }
 
 @keyframes roomBreath {
-  0%, 100% { transform: translateY(-50%) scale(1.004); }
-  50% { transform: translateY(-50%) scale(1.016); }
+  0%, 100% { transform: translate(-50%, -50%) scale(1.004); }
+  50% { transform: translate(-50%, -50%) scale(1.016); }
 }
 
 @keyframes dollSway {
@@ -219,7 +226,7 @@ button {
 .select-screen {
   display: grid;
   place-items: center;
-  padding: 28px;
+  padding: clamp(10px, 2.2vw, 28px);
   overflow: hidden;
   background: #c9edf4;
 }
@@ -232,13 +239,15 @@ button {
 .select-panel {
   position: relative;
   z-index: 1;
-  width: min(100%, 1040px);
-  padding: clamp(22px, 4vw, 42px);
+  width: min(96vw, 1040px);
+  max-height: calc(100dvh - 20px);
+  padding: clamp(14px, 3vw, 42px);
   border: 0;
   border-radius: 34px;
   background: #f4fbfd;
   text-align: center;
   box-shadow: 0 28px 80px rgba(52, 32, 112, .28), 0 0 45px rgba(255,255,255,.85);
+  overflow: auto;
 }
 
 .eyebrow {
@@ -265,7 +274,7 @@ h1 {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: clamp(8px, 1.4vw, 18px);
-  margin: 30px 0 26px;
+  margin: clamp(14px, 3vh, 30px) 0 clamp(14px, 2.6vh, 26px);
 }
 
 .hero-card {
@@ -342,7 +351,9 @@ h1 {
 .game-stage {
   position: relative;
   width: min(100vw, 177.777vh);
+  width: min(100vw, 177.777dvh);
   height: min(100vh, 56.25vw);
+  height: min(100dvh, 56.25vw);
   overflow: hidden;
   background: #57d2eb;
 }
@@ -541,8 +552,7 @@ h1 {
   }
 
   .select-panel {
-    max-height: 94vh;
-    overflow: auto;
+    width: min(96vw, 620px);
   }
 
   .select-help {
@@ -553,6 +563,48 @@ h1 {
     display: block;
   }
 
+}
+
+@media (max-width: 480px) {
+  .hero-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-card {
+    padding: 8px 4px;
+  }
+
+  .play-button,
+  .result-panel button {
+    min-width: 160px;
+    padding: 10px 20px;
+    font-size: 18px;
+  }
+}
+
+@media (max-height: 620px) {
+  .select-panel {
+    padding: 12px 20px;
+  }
+
+  .hero-grid {
+    margin: 10px 0;
+  }
+
+  .hero-card {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .hero-card canvas {
+    width: min(100%, 82px);
+  }
+
+  .play-button {
+    padding-top: 9px;
+    padding-bottom: 9px;
+    font-size: 18px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
